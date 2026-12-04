@@ -3,6 +3,8 @@
 Telas de login, cadastro e área logada, feitas com Next.js 16 (App Router).
 A API fica em outro repositório: [next-login-backend](https://github.com/gustavosoaresreis/next-login-backend).
 
+**No ar:** https://next-login-frontend.vercel.app
+
 ## Como funciona
 
 1. Os formulários de `/login` e `/cadastro` chamam Server Actions (`app/actions/auth.ts`), que rodam no servidor do Next e chamam a API.
@@ -20,6 +22,11 @@ npm install
 cp .env.example .env.local   # API_URL=http://localhost:3001
 npm run dev                  # http://localhost:3000
 ```
+
+## Deploy
+
+Também está na Vercel, num projeto separado do backend. A única variável é `API_URL=https://next-login-backend.vercel.app`,
+que só o servidor do Next enxerga. Cada push na `main` publica uma versão nova.
 
 ## Organização
 
