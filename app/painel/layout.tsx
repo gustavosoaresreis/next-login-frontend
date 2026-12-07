@@ -9,7 +9,7 @@ export default function DashboardLayout({ children }: LayoutProps<"/painel">) {
       <header className={styles.header}>
         <span className={styles.brand}>Imobiliária Noruega</span>
 
-        {/* Form HTML comum: o logout funciona até sem JavaScript (ver app/sair/route.ts). */}
+        {/* Form HTML comum, e não Server Action, para o logout recarregar a página inteira (ver app/sair/route.ts). */}
         <form action="/sair" method="post">
           <button type="submit" className={formStyles.buttonSecondary}>
             Sair

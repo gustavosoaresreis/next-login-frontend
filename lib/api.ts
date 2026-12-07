@@ -35,9 +35,10 @@ export async function callApi<T>(path: string, options: RequestOptions = {}): Pr
       // Se a API não responder em 10 segundos, desiste em vez de deixar a tela travada.
       signal: AbortSignal.timeout(10_000),
     });
-  } catch {
+  } catch (error) {
     // Cai aqui quando não há resposta que sirva: API fora do ar, endereço errado,
-    // timeout ou redirecionamento.
+    // timeout ou redirecionamento. A tela recebe uma mensagem genérica; o motivo fica no log.
+    console.error(`Falha ao chamar a API (${path}):`, error);
     return {
       ok: false,
       status: 503,

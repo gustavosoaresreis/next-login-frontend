@@ -13,7 +13,7 @@ type TextFieldProps = ComponentProps<"input"> & {
 // e o leitor de tela lê a dica ou o erro junto com o campo (aria-describedby).
 // O id vem do useId, e não do name: o /login e o /cadastro podem estar no HTML ao mesmo
 // tempo (o Next deixa a página anterior escondida), e os dois têm campos de e-mail e senha.
-export function TextField({ label, name, hint, error, type = "text", ...inputProps }: TextFieldProps) {
+export function TextField({ label, hint, error, type, ...inputProps }: TextFieldProps) {
   const id = useId();
   const messageId = `${id}-message`;
   const message = error ?? hint;
@@ -21,7 +21,6 @@ export function TextField({ label, name, hint, error, type = "text", ...inputPro
   const props = {
     ...inputProps,
     id,
-    name,
     className: styles.input,
     "aria-invalid": error ? true : undefined,
     "aria-describedby": message ? messageId : undefined,
