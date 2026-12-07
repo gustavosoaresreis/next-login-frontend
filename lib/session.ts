@@ -3,9 +3,9 @@ import { cookies } from "next/headers";
 
 export const SESSION_COOKIE = "session";
 
-// O token que a API devolve no login fica num cookie que o JavaScript do navegador
-// não consegue ler (httpOnly). Assim, mesmo que alguém injete um script na página,
-// não tem como roubar o token.
+// O token que a API devolve no login e no cadastro fica num cookie que o JavaScript
+// do navegador não consegue ler (httpOnly). Assim, mesmo que alguém injete um script
+// na página, não tem como roubar o token.
 export async function saveSession(token: string, maxAgeInSeconds: number) {
   const cookieStore = await cookies();
 
