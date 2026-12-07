@@ -14,14 +14,17 @@ export type AuthFormState = {
   values?: { name?: string; email?: string };
 };
 
-type LoginResponse = {
+// O login e o cadastro respondem com o token e quantos segundos ele vale.
+type SessionResponse = {
   token: string;
   expiresIn: number;
 };
 
-// Pede o token para a API e guarda no cookie. Se der errado, devolve o erro para a tela.
-async function startSession(email: string, password: string): Promise<AuthFormState | null> {
-  const result = await callApi<LoginResponse>("/api/auth/login", {
+export async function login(_previousState: AuthFormState, formData: FormData): Promise<AuthFormState> {
+  const email = String(formData.get("email") ?? "");
+  const password = String(formData.get("password") ?? "");
+
+  const result = await callApi<SessionResponse>("/api/auth/login", {
     method: "POST",
     body: { email, password },
   });
@@ -31,25 +34,15 @@ async function startSession(email: string, password: string): Promise<AuthFormSt
   }
 
   await saveSession(result.data.token, result.data.expiresIn);
-  return null;
-}
-
-export async function login(_previousState: AuthFormState, formData: FormData) {
-  const email = String(formData.get("email") ?? "");
-  const password = String(formData.get("password") ?? "");
-
-  const error = await startSession(email, password);
-  if (error) return error;
-
   redirect("/painel");
 }
 
-export async function register(_previousState: AuthFormState, formData: FormData) {
+export async function register(_previousState: AuthFormState, formData: FormData): Promise<AuthFormState> {
   const name = String(formData.get("name") ?? "");
   const email = String(formData.get("email") ?? "");
   const password = String(formData.get("password") ?? "");
 
-  const result = await callApi("/api/auth/register", {
+  const result = await callApi<SessionResponse>("/api/auth/register", {
     method: "POST",
     body: { name, email, password },
   });
@@ -58,15 +51,7 @@ export async function register(_previousState: AuthFormState, formData: FormData
     return { message: result.message, fields: result.fields, values: { name, email } };
   }
 
-  // Conta criada: já faz o login, sem obrigar a pessoa a digitar tudo de novo.
-  const error = await startSession(email, password);
-  if (error) {
-    // A conta já existe, então cadastrar de novo daria "e-mail já cadastrado".
-    return {
-      message: "Sua conta foi criada, mas não foi possível entrar agora. Entre pela tela de login.",
-      values: { name, email },
-    };
-  }
-
+  // A API já devolve o token junto com a conta criada: a pessoa entra direto no painel.
+  await saveSession(result.data.token, result.data.expiresIn);
   redirect("/painel");
 }
