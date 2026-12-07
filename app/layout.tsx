@@ -7,8 +7,8 @@ const geist = Geist({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: {
-    template: "%s | Next Login",
-    default: "Next Login",
+    template: "%s | Imobiliária Noruega",
+    default: "Imobiliária Noruega",
   },
   description: "Login com Next.js e MySQL.",
 };

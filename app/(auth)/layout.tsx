@@ -5,7 +5,7 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
   return (
     <main className={styles.page}>
       <div className={styles.card}>
-        <p className={styles.brand}>Next Login</p>
+        <p className={styles.brand}>Imobiliária Noruega</p>
         {children}
       </div>
     </main>
